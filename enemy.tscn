@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://7m80hi78pbir"]
+
+[ext_resource type="Script" uid="uid://dy5vbjsojn3xk" path="res://enemy.gd" id="1_4gyqm"]
+[ext_resource type="Texture2D" uid="uid://bfdugh0b4l6mc" path="res://assets/enemy.png" id="1_7k104"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4gyqm"]
+size = Vector2(16, 20)
+
+[sub_resource type="Animation" id="Animation_7k104"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_4gyqm"]
+resource_name = "squish"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hitbox:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Player_check_death/death:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("player_check_hurt/hurt_player_box:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_qi2p4"]
+resource_name = "start"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player_check_death/death:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hitbox:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qi2p4"]
+_data = {
+&"RESET": SubResource("Animation_7k104"),
+&"squish": SubResource("Animation_4gyqm"),
+&"start": SubResource("Animation_qi2p4")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qi2p4"]
+size = Vector2(16, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7k104"]
+size = Vector2(8, 3.5)
+
+[node name="enemy" type="RigidBody2D" unique_id=2095993523 groups=["enemy"]]
+collision_layer = 2
+collision_mask = 3
+mass = 5.0
+lock_rotation = true
+script = ExtResource("1_4gyqm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1769246572]
+texture = ExtResource("1_7k104")
+hframes = 2
+frame = 1
+
+[node name="hitbox" type="CollisionShape2D" parent="." unique_id=694386441]
+shape = SubResource("RectangleShape2D_4gyqm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=683508547 groups=["enemy"]]
+libraries/ = SubResource("AnimationLibrary_qi2p4")
+autoplay = &"start"
+
+[node name="wall_tester" type="Area2D" parent="." unique_id=1253263078]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall_tester" unique_id=1263364057]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_qi2p4")
+
+[node name="Player_check_death" type="Area2D" parent="." unique_id=1426206369]
+
+[node name="death" type="CollisionShape2D" parent="Player_check_death" unique_id=51074860]
+position = Vector2(0, -11.75)
+shape = SubResource("RectangleShape2D_7k104")
+
+[connection signal="body_entered" from="wall_tester" to="." method="_on_wall_tester_body_entered"]
+[connection signal="body_entered" from="Player_check_death" to="." method="_on_player_check_death_body_entered"]

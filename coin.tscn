@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://tp4xiugjx7w5"]
+
+[ext_resource type="Script" uid="uid://06cxu0huohm6" path="res://coin.gd" id="1_0t63x"]
+[ext_resource type="Texture2D" uid="uid://c8u74jol22d7a" path="res://assets/Coin.png" id="2_v7riw"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pdq0q"]
+radius = 6.0
+height = 16.0
+
+[node name="Coin" type="Area2D" unique_id=551351091 groups=["item"]]
+collision_mask = 5
+script = ExtResource("1_0t63x")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1164737723]
+texture = ExtResource("2_v7riw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=325888409]
+position = Vector2(0, -1)
+shape = SubResource("CapsuleShape2D_pdq0q")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

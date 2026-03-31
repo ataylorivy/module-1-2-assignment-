@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bkubs13jag6sh"]
+
+[ext_resource type="Script" uid="uid://ga0x25k5dyes" path="res://end_scene.gd" id="1_3wcc1"]
+[ext_resource type="Texture2D" uid="uid://bfi3cd1twl8c2" path="res://assets/Button.png" id="2_jvrxn"]
+
+[node name="end_scene" type="Control" unique_id=1185655968]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3wcc1")
+
+[node name="Label" type="Label" parent="." unique_id=2011667837]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -558.5
+offset_top = -22.5
+offset_right = 558.5
+offset_bottom = 22.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+text = "congrats on getting to the end, unfortunately your brother isin't here, keep looking"
+
+[node name="Label2" type="Label" parent="." unique_id=105195689]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -118.0
+offset_top = 483.0
+offset_right = 84.0
+offset_bottom = 528.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 28
+text = "press to return"
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=894955120]
+layout_mode = 0
+offset_left = 515.0
+offset_top = 397.00003
+offset_right = 531.0
+offset_bottom = 413.00003
+scale = Vector2(5, 5)
+texture_normal = ExtResource("2_jvrxn")
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
